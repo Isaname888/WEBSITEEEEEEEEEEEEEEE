@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+
+<h2 id="q"></h2>
+
+<input id="a" placeholder="Ответ">
+<button onclick="next()">Ответить</button>
+
+<p id="r"></p>
+
+</div>
+
+<script>
+const questions = [
+{q:"2 + 2", a:"4"},
+{q:"5 * 3", a:"15"},
+{q:"10 - 6", a:"4"}
+];
+
+let i = 0;
+let score = 0;
+
+const q = document.getElementById("q");
+const r = document.getElementById("r");
+
+function load(){
+q.innerText = questions[i].q;
+}
+
+function next(){
+
+let val = a.value.trim().toLowerCase();
+
+if(val === questions[i].a){
+score++;
+r.innerText="✔ Дұрыс";
+}else{
+r.innerText="❌ Қате";
+}
+
+i++;
+a.value="";
+
+if(i < questions.length){
+setTimeout(load,400);
+}else{
+q.innerText="Тест аяқталды";
+r.innerText="Нәтиже: "+score+"/"+questions.length;
+}
+}
+
+load();
+</script>
+
+</body>
+</html>

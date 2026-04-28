@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест: Общие знания</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<header>
+<div class="logo">NeuroLearn AI</div>
+<button onclick="location='index.html'">Назад</button>
+</header>
+
+<div class="box">
+
+<h2 id="q">Загрузка...</h2>
+
+<input id="a" placeholder="Твой ответ">
+<button onclick="next()">Ответить</button>
+
+<p id="r"></p>
+
+</div>
+
+<script>
+const questions = [
+{
+q:"Столица Казахстана?",
+a:"астана"
+},
+{
+q:"Сколько дней в неделе?",
+a:"7"
+},
+{
+q:"Сколько планет в Солнечной системе?",
+a:"8"
+},
+{
+q:"HTML это язык чего?",
+a:"разметки"
+}
+];
+
+let i = 0;
+let score = 0;
+
+const q = document.getElementById("q");
+const r = document.getElementById("r");
+
+function load(){
+q.innerText = questions[i].q;
+}
+
+function next(){
+
+let val = a.value.trim().toLowerCase();
+
+if(val === questions[i].a){
+score++;
+r.innerText = "✔ Дұрыс";
+r.style.color = "#00d4ff";
+}else{
+r.innerText = "❌ Қате. Дұрыс жауап: " + questions[i].a;
+r.style.color = "#ff7675";
+}
+
+i++;
+a.value = "";
+
+if(i < questions.length){
+setTimeout(load,500);
+}else{
+q.innerText = "Тест аяқталды";
+r.innerText = "Нәтиже: " + score + " / " + questions.length;
+}
+}
+
+load();
+</script>
+
+</body>
+</html>

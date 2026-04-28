@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Real AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<header>
+<div class="logo">Neuro AI Pro</div>
+<button onclick="location='index.html'">Назад</button>
+</header>
+
+<div class="box">
+
+<div id="chat"></div>
+
+<input id="input" placeholder="Напиши вопрос">
+<button onclick="send()">Отправить</button>
+
+</div>
+
+<script>
+async function send(){
+
+let t = input.value;
+chat.innerHTML += `<div class="msg user">${t}</div>`;
+
+input.value = "";
+
+const res = await fetch("https://api.openai.com/v1/chat/completions", {
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer YOUR_API_KEY"
+},
+body:JSON.stringify({
+model:"gpt-4o-mini",
+messages:[
+{role:"system", content:"Ты умный учебный помощник для студентов."},
+{role:"user", content:t}
+]
+})
+});
+
+const data = await res.json();
+fetch("/api/ai", {
+  method: "POST",
+  headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({text: input.value})
+})
+
+let reply = data.choices[0].message.content;
+
+chat.innerHTML += `<div class="msg ai">${reply}</div>`;
+}
+</script>
+
+</body>
+</html>
